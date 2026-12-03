@@ -5,15 +5,10 @@ $usuario = "root";
 $senha = "123456";
 $banco = "banco_oficina";
 
-$conexao = mysqli_connect($host,$usuario,$senha,$banco);
+$conexao = mysqli_connect($host, $usuario, $senha, $banco);
 
-if($conexao -> connect_error){
-    die("Erro de conexão com o banco " . $conexao -> connect_error);
+if (!$conexao) {
+    die("Erro de conexão com o banco " . mysqli_connect_error());
 }
 
-echo "Conexão Realizada com sucesso!";
-
-$conexao->set_charset("utf8");
-
-
-?>
+mysqli_set_charset($conexao, "utf8mb4");

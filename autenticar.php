@@ -1,5 +1,6 @@
 <?php
 
+require "conexao.php";
 
 //Inicia uma sessão ou recupera uma sessão existente.
 //Permite guardar informações do usuário enquanto ele navega pelo sistema
@@ -53,6 +54,3 @@ if($usuario && password_verify($senha,$usuario['senha'])){
     header("Location: index.php?erro=1");
     exit;
 }
-
-
-?>

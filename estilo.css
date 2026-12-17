@@ -1,0 +1,379 @@
+
+/* ==========================================
+   1 - CONFIGURAÇÕES GERAIS
+========================================== */
+
+/* Variáveis de cores do sistema */
+:root {
+    --verde: #0a7c74;
+    --verde-escuro: #05504f;
+    --verde-claro: #e2f2f0;
+
+    --fundo: #f4f8f7;
+    --branco: #ffffff;
+
+    --texto: #10201f;
+    --texto-secundario: #687b79;
+
+    --borda: #dde7e5;
+
+    --vermelho: #b3261e;
+    --vermelho-claro: #fdeceb;
+}
+
+/* Remove espaçamentos padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configurações da página */
+html {
+    background: var(--fundo);
+}
+
+body {
+    max-width: 1100px;
+    min-height: calc(100vh - 64px);
+
+    margin: 32px auto;
+    padding: 35px;
+
+    background: var(--branco);
+
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+
+    box-shadow: 0 5px 25px rgba(16, 32, 31, 0.07);
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   2 - TÍTULOS
+========================================== */
+
+h1 {
+    color: var(--verde);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: var(--texto);
+    font-size: 23px;
+    margin: 25px 0 20px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   3 - LINHA DIVISÓRIA
+========================================== */
+
+hr {
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 20px 0;
+}
+
+
+/* ==========================================
+   4 - FORMULÁRIOS
+========================================== */
+
+/* Formulários principais das páginas */
+body > form {
+    background: #f8fbfa;
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    padding: 25px;
+    margin: 20px 0;
+}
+
+/* Formulário de pesquisa da listagem */
+body > form[action="servico_listar.php"] {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* ==========================================
+   5 - LABELS E CAMPOS
+========================================== */
+
+label {
+    display: block;
+
+    font-weight: 600;
+    color: var(--texto);
+
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    background: var(--branco);
+
+    font-size: 15px;
+    color: var(--texto);
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+/* Destaque ao selecionar um campo */
+input:focus,
+select:focus {
+    border-color: var(--verde);
+
+    box-shadow: 0 0 0 3px rgba(10, 124, 116, 0.12);
+}
+
+/* Campo de pesquisa */
+body > form[action="servico_listar.php"] input {
+    width: 280px;
+}
+
+/* Remove a aparência padrão de alguns campos */
+input::placeholder {
+    color: #a0aaa8;
+}
+
+
+/* ==========================================
+   6 - BOTÕES
+========================================== */
+
+button {
+    padding: 11px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--verde);
+    color: var(--branco);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-1px);
+}
+
+/* Botão de inativação */
+td form button {
+    background: var(--vermelho);
+}
+
+td form button:hover {
+    background: #8e1e18;
+}
+
+
+/* ==========================================
+   7 - LINKS
+========================================== */
+
+a {
+    color: var(--verde);
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+a:hover {
+    color: var(--verde-escuro);
+    text-decoration: underline;
+}
+
+/* Botão Novo serviço */
+body > a[href="servico_form.php"] {
+    display: inline-block;
+
+    padding: 11px 18px;
+
+    background: var(--verde);
+    color: var(--branco);
+
+    border-radius: 8px;
+
+    text-decoration: none;
+}
+
+body > a[href="servico_form.php"]:hover {
+    background: var(--verde-escuro);
+}
+
+
+/* ==========================================
+   8 - TABELA DE SERVIÇOS
+========================================== */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 15px;
+
+    background: var(--branco);
+
+    font-size: 14px;
+}
+
+/* Cabeçalho da tabela */
+thead {
+    background: var(--verde-claro);
+}
+
+th {
+    padding: 15px 12px;
+
+    color: var(--verde-escuro);
+
+    font-weight: 700;
+    text-align: left;
+
+    border-bottom: 2px solid var(--borda);
+}
+
+/* Células */
+td {
+    padding: 13px 12px;
+
+    border-bottom: 1px solid var(--borda);
+
+    vertical-align: middle;
+}
+
+/* Efeito ao passar o mouse */
+tbody tr:hover {
+    background: #f5faf9;
+}
+
+/* Formulário de inativação dentro da tabela */
+td form {
+    display: inline-block;
+
+    margin: 5px 0 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   9 - MENSAGENS DE ERRO
+========================================== */
+
+body > form p[style*="color: red"] {
+    display: inline-block;
+
+    color: var(--vermelho);
+
+    background: var(--vermelho-claro);
+
+    padding: 7px 10px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    margin: 7px 0 0;
+}
+
+
+/* ==========================================
+   10 - RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        margin: 12px;
+        padding: 20px;
+
+        min-height: calc(100vh - 24px);
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input,
+    select {
+        max-width: 100%;
+    }
+
+    body > form[action="servico_listar.php"] {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    body > form[action="servico_listar.php"] input {
+        width: 100%;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    /* Permite rolar a tabela horizontalmente */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    body > form {
+        padding: 16px;
+    }
+
+}

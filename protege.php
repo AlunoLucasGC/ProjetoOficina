@@ -1,24 +1,19 @@
+
 <?php
 
-//Verifica se já existe uma sessão já iniciada
-if(session_start() === PHP_SESSION_NONE){
+// Verifica se existe uma sessão ativa.
+if (session_status() === PHP_SESSION_NONE) {
 
-    //Inicia a sessão do usuário
+    // Inicia a sessão.
     session_start();
-
 }
 
+// Verifica se o usuário está autenticado.
+if (!isset($_SESSION['usuario_id'])) {
 
-//Verifica se o usuário está autenticado
-if(!isset($_SESSION['usuario_id'])){
-    //Redireciona para a tela de Login
+    // Redireciona para o login.
     header('Location: index.php');
+
+    // Interrompe a execução.
+    exit;
 }
-
-
-
-
-
-
-
-?>

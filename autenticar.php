@@ -1,56 +1,74 @@
+
 <?php
 
-require "conexao.php";
-
-//Inicia uma sessão ou recupera uma sessão existente.
-//Permite guardar informações do usuário enquanto ele navega pelo sistema
+// Inicia a sessão.
 session_start();
 
-//Importa o arquivo conexao.php
-require "conexao.php";
+// Importa a conexão com o banco apenas uma vez.
+require_once "conexao.php";
 
-//Receber os dados do formulário
-
-$login = trim($_POST['login'] ?? '');
-$senha = $_POST['senha'] ?? '';
-
-
-//Validar campos
-//Compara o valor e o tipo da variável
-if($login === '' || $senha === ''){
-    //O parâmetro erro=1 permite exibir mensagem informando que 
-    //o login ou a senha estão incorretos
-    header("location: index.php?erro=1");
-
-    //Interrompe a execução
+// Verifica se o formulário foi enviado por POST.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header("Location: index.php");
     exit;
 }
 
-//Preparar consulta
-$sql=  "SELECT id,nome, senha FROM usuarios 
-WHERE login = ? AND ativo = 1";
+// Recebe os dados do formulário.
+$login = trim($_POST['login'] ?? '');
+$senha = $_POST['senha'] ?? '';
 
-$stmt = mysqli_prepare($conexao, $sql);// Prepara a consulta SQL
-mysqli_stmt_bind_param($stmt, "s", $login);//Associa o valor do login ao (?) da consulta
-mysqli_stmt_execute($stmt);//Executa a execução preparada no banco de dados
-$resultado = mysqli_stmt_get_result($stmt);//Recupera o resultado da consulta executada
-$usuario = mysqli_fetch_assoc($resultado);//Recupera uma linha do resultado como um array associativo
+// Verifica se os campos estão vazios.
+if ($login === '' || $senha === '') {
+    header("Location: index.php?erro=1");
+    exit;
+}
 
+// Prepara a consulta SQL.
+$sql = "SELECT id, nome, senha
+        FROM usuarios
+        WHERE login = ? AND ativo = 1";
 
-//Verificar usuário e senha
+$stmt = mysqli_prepare($conexao, $sql);
 
-if($usuario && password_verify($senha,$usuario['senha'])){
+// Verifica se a consulta foi preparada.
+if (!$stmt) {
+    die("Erro ao preparar consulta: " . mysqli_error($conexao));
+}
+
+// Vincula o login à consulta.
+// s = string.
+mysqli_stmt_bind_param($stmt, "s", $login);
+
+// Executa a consulta.
+mysqli_stmt_execute($stmt);
+
+// Recupera o resultado.
+$resultado = mysqli_stmt_get_result($stmt);
+
+// Recupera os dados do usuário.
+$usuario = mysqli_fetch_assoc($resultado);
+
+// Verifica usuário e senha.
+if ($usuario && password_verify($senha, $usuario['senha'])) {
+
+    // Gera um novo identificador de sessão.
     session_regenerate_id(true);
 
+    // Armazena os dados do usuário na sessão.
     $_SESSION['usuario_id'] = $usuario['id'];
     $_SESSION['usuario_nome'] = $usuario['nome'];
 
     mysqli_stmt_close($stmt);
 
+    // Redireciona para a listagem.
     header("Location: servico_listar.php");
     exit;
-}else{
+
+} else {
+
     mysqli_stmt_close($stmt);
+
+    // Mesma mensagem para login inexistente ou senha incorreta.
     header("Location: index.php?erro=1");
     exit;
 }

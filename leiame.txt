@@ -1,0 +1,6 @@
+
+Projeto: Sistema de gerenciamento de serviços para oficina mecânica.
+Banco de dados: banco_oficina.
+Login para teste: admin.
+Senha para teste: 123456.
+O que ficou faltando: [informar as pendências reais após os testes finais].

@@ -12,6 +12,15 @@
     <h1>Sistema Oficina</h1>
     <h2>Entrar</h2>
 
+
+    <?php if (isset($_GET['erro'])): ?>
+
+    <p style="color: red;">
+        Login ou senha incorretos
+    </p>
+
+<?php endif; ?>
+
     <form action="autenticar.php" method="POST">
 
         <label for="login">Login:</label>

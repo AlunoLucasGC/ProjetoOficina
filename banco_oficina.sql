@@ -1,13 +1,17 @@
 
-USE banco_oficina;
-
 SET NAMES utf8mb4;
 
--- Excluir as tabelas antigas
+CREATE DATABASE IF NOT EXISTS banco_oficina
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE banco_oficina;
+
+-- Excluir as tabelas antigas, se existirem.
 DROP TABLE IF EXISTS servicos;
 DROP TABLE IF EXISTS usuarios;
 
--- Criar tabela de usuários
+-- Criar tabela de usuários.
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -16,7 +20,7 @@ CREATE TABLE usuarios (
     ativo TINYINT(1) NOT NULL DEFAULT 1
 );
 
--- Criar tabela de serviços
+-- Criar tabela de serviços.
 CREATE TABLE servicos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -26,7 +30,7 @@ CREATE TABLE servicos (
     data_cadastro DATE NOT NULL
 );
 
--- Inserir usuário para acesso ao sistema
+-- Inserir usuário administrador.
 INSERT INTO usuarios (nome, login, senha, ativo)
 VALUES (
     'Administrador',
@@ -35,8 +39,9 @@ VALUES (
     1
 );
 
--- Inserir três serviços de exemplo
-INSERT INTO servicos (nome, preco, categoria, ativo, data_cadastro)
+-- Inserir três serviços de exemplo.
+INSERT INTO servicos
+(nome, preco, categoria, ativo, data_cadastro)
 VALUES
 ('Troca de óleo', 150.00, 'Mecânica Geral', 1, '2026-12-02'),
 ('Alinhamento', 90.00, 'Suspensão', 1, '2026-12-02'),
